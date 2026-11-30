@@ -2,6 +2,7 @@ import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import {
   Alert,
   FlatList,
+  Image,
   Pressable,
   StyleSheet,
   Text,
@@ -69,12 +70,22 @@ export default function CategoryDetailScreen() {
         )}
         ListHeaderComponent={
           <View style={styles.bannerCard}>
-            <Text style={styles.badge}>CAMPUS CATEGORY</Text>
-            <Text style={styles.categoryTitle}>{category.name}</Text>
-            <Text style={styles.productCount}>
-              {categoryProducts.length}{' '}
-              {categoryProducts.length === 1 ? 'essential' : 'essentials'} available
-            </Text>
+            <View style={styles.bannerTextCol}>
+              <Text style={styles.badge}>CAMPUS AISLE</Text>
+              <Text style={styles.categoryTitle}>{category.name}</Text>
+              <View style={styles.countPill}>
+                <Text style={styles.productCount}>
+                  {categoryProducts.length}{' '}
+                  {categoryProducts.length === 1 ? 'essential' : 'essentials'}{' '}
+                  available
+                </Text>
+              </View>
+            </View>
+            <Image
+              source={{ uri: category.image }}
+              style={styles.bannerThumb}
+              resizeMode="cover"
+            />
           </View>
         }
         ListEmptyComponent={
@@ -106,29 +117,57 @@ const styles = StyleSheet.create({
   },
   bannerCard: {
     backgroundColor: '#1E3A5F',
-    borderRadius: 16,
-    padding: 20,
-    gap: 6,
+    borderRadius: 18,
+    padding: 18,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 12,
     marginBottom: 4,
+    shadowColor: '#0F172A',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.12,
+    shadowRadius: 10,
+    elevation: 3,
+  },
+  bannerTextCol: {
+    flex: 1,
+    gap: 6,
   },
   badge: {
-    fontSize: 11,
+    fontSize: 10,
     fontWeight: '700',
     color: '#FDE68A',
     letterSpacing: 0.8,
   },
   categoryTitle: {
-    fontSize: 24,
+    fontSize: 22,
     fontWeight: '800',
     color: '#FFFFFF',
   },
+  countPill: {
+    alignSelf: 'flex-start',
+    backgroundColor: 'rgba(255, 255, 255, 0.14)',
+    borderRadius: 999,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+  },
   productCount: {
-    fontSize: 13,
-    color: '#CBD5E1',
+    fontSize: 12,
+    fontWeight: '600',
+    color: '#F8FAFC',
+  },
+  bannerThumb: {
+    width: 72,
+    height: 72,
+    borderRadius: 14,
+    borderWidth: 2,
+    borderColor: 'rgba(255, 255, 255, 0.25)',
+    backgroundColor: '#334155',
   },
   emptyCard: {
     backgroundColor: '#FFFFFF',
-    borderRadius: 14,
+    borderRadius: 16,
     padding: 24,
     borderWidth: 1,
     borderColor: '#E2E8F0',

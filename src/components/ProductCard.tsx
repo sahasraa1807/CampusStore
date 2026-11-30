@@ -31,12 +31,16 @@ export function ProductCard({ product, onAdd }: ProductCardProps) {
       </View>
 
       <View style={styles.body}>
-        <Text style={styles.name} numberOfLines={2}>
-          {product.name}
-        </Text>
-        <Text style={styles.quantity} numberOfLines={1}>
-          {product.quantity}
-        </Text>
+        <View style={styles.topText}>
+          <Text style={styles.name} numberOfLines={2}>
+            {product.name}
+          </Text>
+          <View style={styles.quantityBadge}>
+            <Text style={styles.quantity} numberOfLines={1}>
+              {product.quantity}
+            </Text>
+          </View>
+        </View>
 
         <View style={styles.footer}>
           <Text style={styles.price}>₹{product.price}</Text>
@@ -49,7 +53,7 @@ export function ProductCard({ product, onAdd }: ProductCardProps) {
             accessibilityRole="button"
             accessibilityLabel={`Add ${product.name}`}
           >
-            <Text style={styles.addButtonText}>ADD</Text>
+            <Text style={styles.addButtonText}>+ ADD</Text>
           </Pressable>
         </View>
       </View>
@@ -60,16 +64,21 @@ export function ProductCard({ product, onAdd }: ProductCardProps) {
 const styles = StyleSheet.create({
   card: {
     flex: 1,
-    maxWidth: '48.5%',
+    maxWidth: '48.2%',
     backgroundColor: '#FFFFFF',
-    borderRadius: 14,
+    borderRadius: 16,
     borderWidth: 1,
     borderColor: '#E2E8F0',
     overflow: 'hidden',
+    shadowColor: '#0F172A',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.06,
+    shadowRadius: 8,
+    elevation: 2,
   },
   imageWrapper: {
     width: '100%',
-    height: 112,
+    height: 118,
     backgroundColor: '#E2E8F0',
   },
   image: {
@@ -88,10 +97,13 @@ const styles = StyleSheet.create({
     color: '#FDE68A',
   },
   body: {
-    padding: 10,
-    gap: 5,
+    padding: 11,
+    gap: 8,
     flex: 1,
     justifyContent: 'space-between',
+  },
+  topText: {
+    gap: 5,
   },
   name: {
     fontSize: 14,
@@ -99,33 +111,42 @@ const styles = StyleSheet.create({
     color: '#0F172A',
     lineHeight: 19,
   },
+  quantityBadge: {
+    alignSelf: 'flex-start',
+    backgroundColor: '#F1F5F9',
+    borderRadius: 6,
+    paddingHorizontal: 7,
+    paddingVertical: 3,
+  },
   quantity: {
-    fontSize: 12,
-    color: '#64748B',
+    fontSize: 11,
+    fontWeight: '600',
+    color: '#475569',
   },
   footer: {
-    marginTop: 6,
+    marginTop: 4,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: 6,
   },
   price: {
-    fontSize: 15,
+    fontSize: 16,
     fontWeight: '800',
     color: '#1E3A5F',
   },
   addButton: {
     backgroundColor: '#D97706',
-    borderRadius: 8,
-    paddingHorizontal: 11,
+    borderRadius: 9,
+    paddingHorizontal: 12,
     paddingVertical: 7,
   },
   addButtonPressed: {
-    opacity: 0.78,
+    opacity: 0.82,
+    transform: [{ scale: 0.96 }],
   },
   addButtonText: {
-    fontSize: 12,
+    fontSize: 11,
     fontWeight: '800',
     color: '#FFFFFF',
     letterSpacing: 0.5,

@@ -5,10 +5,15 @@ import { Category } from '@/data/categories';
 
 type CategoryCardProps = {
   category: Category;
+  itemCount?: number;
   onPress: (category: Category) => void;
 };
 
-export function CategoryCard({ category, onPress }: CategoryCardProps) {
+export function CategoryCard({
+  category,
+  itemCount,
+  onPress,
+}: CategoryCardProps) {
   const [imageFailed, setImageFailed] = useState(false);
 
   return (
@@ -33,11 +38,18 @@ export function CategoryCard({ category, onPress }: CategoryCardProps) {
             onError={() => setImageFailed(true)}
           />
         )}
+        {typeof itemCount === 'number' && (
+          <View style={styles.countPill}>
+            <Text style={styles.countText}>{itemCount} items</Text>
+          </View>
+        )}
       </View>
+
       <View style={styles.labelContainer}>
         <Text style={styles.name} numberOfLines={2}>
           {category.name}
         </Text>
+        <Text style={styles.arrow}>Explore →</Text>
       </View>
     </Pressable>
   );
@@ -45,20 +57,27 @@ export function CategoryCard({ category, onPress }: CategoryCardProps) {
 
 const styles = StyleSheet.create({
   card: {
-    width: '48%',
+    width: '48.2%',
     backgroundColor: '#FFFFFF',
-    borderRadius: 14,
+    borderRadius: 16,
     borderWidth: 1,
     borderColor: '#E2E8F0',
     overflow: 'hidden',
+    shadowColor: '#0F172A',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.06,
+    shadowRadius: 8,
+    elevation: 2,
   },
   cardPressed: {
-    opacity: 0.78,
+    opacity: 0.85,
+    transform: [{ scale: 0.98 }],
   },
   imageWrapper: {
     width: '100%',
-    height: 110,
+    height: 112,
     backgroundColor: '#E2E8F0',
+    position: 'relative',
   },
   image: {
     width: '100%',
@@ -75,16 +94,36 @@ const styles = StyleSheet.create({
     fontWeight: '800',
     color: '#FDE68A',
   },
+  countPill: {
+    position: 'absolute',
+    bottom: 8,
+    right: 8,
+    backgroundColor: 'rgba(15, 23, 42, 0.78)',
+    borderRadius: 999,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+  },
+  countText: {
+    fontSize: 10,
+    fontWeight: '700',
+    color: '#FFFFFF',
+  },
   labelContainer: {
     paddingHorizontal: 12,
     paddingVertical: 10,
-    minHeight: 54,
-    justifyContent: 'center',
+    minHeight: 62,
+    justifyContent: 'space-between',
+    gap: 4,
   },
   name: {
     fontSize: 14,
     fontWeight: '700',
     color: '#0F172A',
     lineHeight: 19,
+  },
+  arrow: {
+    fontSize: 11,
+    fontWeight: '600',
+    color: '#D97706',
   },
 });
