@@ -1,6 +1,6 @@
 # CampusStore (`campusstore-mobile`)
 
-A mobile campus-essentials browsing app built with **Expo**, **React Native**, **TypeScript**, and **Expo Router**. Students can explore stationery, snacks, study gear, bottles, and room essentials.
+A mobile campus-essentials browsing app built with **Expo**, **React Native**, **TypeScript**, and **Expo Router**. Students can explore stationery, snacks, study gear, bottles, room essentials, and tech accessories.
 
 ## Running the App
 
@@ -11,34 +11,94 @@ npx expo start
 
 Scan the QR code with **Expo Go**, or press `a` for Android emulator / `i` for iOS simulator.
 
+---
+
+## Navigation Flow
+
+```text
+Root Stack (src/app/_layout.tsx)
+ ├── (tabs) [headerShown: false] (src/app/(tabs)/_layout.tsx)
+ │    ├── Home (src/app/(tabs)/index.tsx)
+ │    │    └── Tap CategoryCard ─▶ router.push({ pathname: '/category/[id]', params: { id } })
+ │    └── Explore (src/app/(tabs)/explore.tsx)
+ └── category/[id] (src/app/category/[id].tsx)
+      ├── Valid category + products ─▶ 2-column FlatList of ProductCards
+      ├── Valid category + 0 products ─▶ ListEmptyComponent ("No products in this category yet")
+      └── Unknown category ID (e.g. /category/999) ─▶ "Category not found" + Back to Home
+```
+
+---
+
+## Folder Tree
+
+```text
+src/
+  app/
+    _layout.tsx
+    (tabs)/
+      _layout.tsx
+      index.tsx
+      explore.tsx
+    category/
+      [id].tsx
+  components/
+    CategoryCard.tsx
+    ProductCard.tsx
+  data/
+    categories.ts
+    products.ts
+docs/
+  assignment-1-notes.md
+  assignment-2-notes.md
+  assignment-3-notes.md
+  assignment-4-notes.md
+  assignment-5-notes.md
+```
+
+---
+
+## TypeScript Data Models
+
+- `Category` (`src/data/categories.ts`):
+  ```ts
+  export type Category = {
+    id: string;
+    name: string;
+    image: string;
+  };
+  ```
+- `Product` (`src/data/products.ts`):
+  ```ts
+  export type Product = {
+    id: string;
+    categoryId: string;
+    name: string;
+    price: number;
+    quantity: string;
+    image: string;
+  };
+  ```
+
+---
+
+## Test Scenarios
+
+| Scenario | Expected Outcome |
+| --- | --- |
+| Home initial load | Header (`CampusStore`, tagline, `North Quad` badge), search bar, and 6-category 2-column grid render cleanly. |
+| Controlled search | Typing shows **Clear** button and `"Searching for: <trimmed>"` preview; tapping **Clear** resets input. |
+| Category navigation | Tapping any category opens `/category/<id>` with matching Stack header title and 2-column `FlatList` of its products. |
+| Product `ADD` button | Tapping `ADD` shows a product-specific `Alert` (`Cart Coming Soon`) with product name and `₹` price. |
+| Valid empty category | Filtering to `[]` (or opening a valid category with 0 products) renders `ListEmptyComponent` inside `FlatList`. |
+| Invalid category ID | Navigating to `/category/999` renders the distinct `"Category not found"` view with a **Back to Home** button. |
+| Tabs & Back | Native Back returns to `(tabs)` Home; Home and Explore tabs remain functional. |
+
+---
+
 ## Milestone History
 
-### Assignment 1 — Foundation: CampusStore Home (`assignment-1`)
-- Built the static **CampusStore** Home screen in `src/app/index.tsx`.
-- Added a branded header with app name (`CampusStore`), tagline (`Ready for your next class`), and campus location badge (`North Quad` / `Main Campus · Student Union Pickup`) arranged using Flexbox (`flexDirection: 'row'`).
-- Added an uncontrolled search `TextInput` with a descriptive placeholder.
-- Added a `ScrollView` containing the **Shop by Category** section title and introductory text.
-- Used `SafeAreaView` (`react-native-safe-area-context`) and `StyleSheet.create` for organized styling.
-- Study notes: [`docs/assignment-1-notes.md`](./docs/assignment-1-notes.md)
-
-### Assignment 2 — Interactive Home + Data-Driven Categories (`assignment-2`)
-- Converted the search `TextInput` into a controlled input using `useState` (`searchQuery`), with a conditional **Clear** button and a `"Searching for: ..."` preview when `searchQuery.trim()` is nonempty (no filtering yet).
-- Created `src/data/categories.ts` exporting the `Category` type (`{ id, name, image }`) and 6 original campus categories.
-- Created `src/components/CategoryCard.tsx` accepting `category: Category` and `onPress: (category: Category) => void` with `Pressable`, `Image` (plus an accessible initial fallback on `onError`), and `numberOfLines={2}`.
-- Rendered a responsive 2-column category grid on Home using `CATEGORIES.map` with stable `category.id` keys and `flexWrap: 'wrap'`.
-- Tapping a category displays an `Alert` with the selected category name.
-- Study notes: [`docs/assignment-2-notes.md`](./docs/assignment-2-notes.md)
-
-### Assignment 3 — Category Navigation (`assignment-3`)
-- Restructured navigation with a root `Stack` in `src/app/_layout.tsx` and native tab navigator in `src/app/(tabs)/_layout.tsx` (preserving Home and Explore tabs).
-- Created the single dynamic route `src/app/category/[id].tsx` using typed `useLocalSearchParams<{ id?: string }>()` and `CATEGORIES.find(item => item.id === id)`.
-- Replaced A2's `Alert` on Home with `router.push({ pathname: '/category/[id]', params: { id: category.id } })`.
-- Added dynamic Stack header title (`category?.name ?? 'Category'`), a `"Products coming next"` placeholder for valid categories, and a `"Category not found"` fallback with Back navigation for unknown IDs (e.g. `/category/999`).
-- Study notes: [`docs/assignment-3-notes.md`](./docs/assignment-3-notes.md)
-
-### Assignment 4 — Product Data and Reusable Cards (`assignment-4`)
-- Created `src/data/products.ts` exporting the `Product` type (`{ id, categoryId, name, price, quantity, image }`) and `PRODUCTS` with 12 campus products (2 per category across all 6 categories).
-- Created `src/components/ProductCard.tsx` accepting `product: Product` and `onAdd: (product: Product) => void`, displaying product image (with fallback), 2-line capped name, quantity/pack size, `₹` price, and `ADD` `Pressable`.
-- Updated `src/app/category/[id].tsx` to filter `PRODUCTS` by `product.categoryId === id` and render `ProductCard`s inside a `ScrollView` using `.map()` with stable `product.id` keys.
-- Tapping `ADD` triggers a product-specific `Alert` saying cart is coming soon (no cart state/storage).
-- Study notes: [`docs/assignment-4-notes.md`](./docs/assignment-4-notes.md)
+- **`assignment-1`**: Static Home shell (`SafeAreaView`, `ScrollView`, Flexbox header, uncontrolled `TextInput`, `StyleSheet`). Notes: [`docs/assignment-1-notes.md`](./docs/assignment-1-notes.md)
+- **`assignment-2`**: Controlled search (`useState`), `Category` model, reusable `CategoryCard`, 2-column `flexWrap` grid, `Alert`. Notes: [`docs/assignment-2-notes.md`](./docs/assignment-2-notes.md)
+- **`assignment-3`**: Root `Stack` + `(tabs)` layout, `useRouter().push`, dynamic `category/[id].tsx`, `useLocalSearchParams`, `find` + not-found fallback. Notes: [`docs/assignment-3-notes.md`](./docs/assignment-3-notes.md)
+- **`assignment-4`**: `Product` model (`12` items), `ProductCard` with `onAdd`, `PRODUCTS.filter`, `₹` pricing, `ADD` `Alert`. Notes: [`docs/assignment-4-notes.md`](./docs/assignment-4-notes.md)
+- **`assignment-5`**: 2-column `FlatList` (`numColumns={2}`, `columnWrapperStyle`, `ListHeaderComponent`, `ListEmptyComponent`), distinct empty vs invalid states, final polish. Notes: [`docs/assignment-5-notes.md`](./docs/assignment-5-notes.md)

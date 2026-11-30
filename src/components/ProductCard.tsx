@@ -59,6 +59,8 @@ export function ProductCard({ product, onAdd }: ProductCardProps) {
 
 const styles = StyleSheet.create({
   card: {
+    flex: 1,
+    maxWidth: '48.5%',
     backgroundColor: '#FFFFFF',
     borderRadius: 14,
     borderWidth: 1,
@@ -67,7 +69,7 @@ const styles = StyleSheet.create({
   },
   imageWrapper: {
     width: '100%',
-    height: 130,
+    height: 112,
     backgroundColor: '#E2E8F0',
   },
   image: {
@@ -81,41 +83,43 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   fallbackInitial: {
-    fontSize: 34,
+    fontSize: 30,
     fontWeight: '800',
     color: '#FDE68A',
   },
   body: {
-    padding: 12,
-    gap: 6,
+    padding: 10,
+    gap: 5,
+    flex: 1,
+    justifyContent: 'space-between',
   },
   name: {
-    fontSize: 15,
+    fontSize: 14,
     fontWeight: '700',
     color: '#0F172A',
-    lineHeight: 20,
+    lineHeight: 19,
   },
   quantity: {
     fontSize: 12,
     color: '#64748B',
   },
   footer: {
-    marginTop: 4,
+    marginTop: 6,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: 8,
+    gap: 6,
   },
   price: {
-    fontSize: 16,
+    fontSize: 15,
     fontWeight: '800',
     color: '#1E3A5F',
   },
   addButton: {
     backgroundColor: '#D97706',
     borderRadius: 8,
-    paddingHorizontal: 14,
-    paddingVertical: 8,
+    paddingHorizontal: 11,
+    paddingVertical: 7,
   },
   addButtonPressed: {
     opacity: 0.78,
