@@ -1,6 +1,6 @@
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import {
-  Alert,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -15,14 +15,15 @@ import { CATEGORIES, Category } from '@/data/categories';
 
 export default function HomeScreen() {
   const [searchQuery, setSearchQuery] = useState('');
+  const router = useRouter();
 
   const trimmedQuery = searchQuery.trim();
 
   const handleCategoryPress = (category: Category) => {
-    Alert.alert(
-      category.name,
-      `You selected "${category.name}". Navigation to category products is coming in Assignment 3.`
-    );
+    router.push({
+      pathname: '/category/[id]',
+      params: { id: category.id },
+    });
   };
 
   return (

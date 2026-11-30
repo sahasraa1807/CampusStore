@@ -28,3 +28,10 @@ Scan the QR code with **Expo Go**, or press `a` for Android emulator / `i` for i
 - Rendered a responsive 2-column category grid on Home using `CATEGORIES.map` with stable `category.id` keys and `flexWrap: 'wrap'`.
 - Tapping a category displays an `Alert` with the selected category name.
 - Study notes: [`docs/assignment-2-notes.md`](./docs/assignment-2-notes.md)
+
+### Assignment 3 — Category Navigation (`assignment-3`)
+- Restructured navigation with a root `Stack` in `src/app/_layout.tsx` and native tab navigator in `src/app/(tabs)/_layout.tsx` (preserving Home and Explore tabs).
+- Created the single dynamic route `src/app/category/[id].tsx` using typed `useLocalSearchParams<{ id?: string }>()` and `CATEGORIES.find(item => item.id === id)`.
+- Replaced A2's `Alert` on Home with `router.push({ pathname: '/category/[id]', params: { id: category.id } })`.
+- Added dynamic Stack header title (`category?.name ?? 'Category'`), a `"Products coming next"` placeholder for valid categories, and a `"Category not found"` fallback with Back navigation for unknown IDs (e.g. `/category/999`).
+- Study notes: [`docs/assignment-3-notes.md`](./docs/assignment-3-notes.md)
