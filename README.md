@@ -35,3 +35,10 @@ Scan the QR code with **Expo Go**, or press `a` for Android emulator / `i` for i
 - Replaced A2's `Alert` on Home with `router.push({ pathname: '/category/[id]', params: { id: category.id } })`.
 - Added dynamic Stack header title (`category?.name ?? 'Category'`), a `"Products coming next"` placeholder for valid categories, and a `"Category not found"` fallback with Back navigation for unknown IDs (e.g. `/category/999`).
 - Study notes: [`docs/assignment-3-notes.md`](./docs/assignment-3-notes.md)
+
+### Assignment 4 — Product Data and Reusable Cards (`assignment-4`)
+- Created `src/data/products.ts` exporting the `Product` type (`{ id, categoryId, name, price, quantity, image }`) and `PRODUCTS` with 12 campus products (2 per category across all 6 categories).
+- Created `src/components/ProductCard.tsx` accepting `product: Product` and `onAdd: (product: Product) => void`, displaying product image (with fallback), 2-line capped name, quantity/pack size, `₹` price, and `ADD` `Pressable`.
+- Updated `src/app/category/[id].tsx` to filter `PRODUCTS` by `product.categoryId === id` and render `ProductCard`s inside a `ScrollView` using `.map()` with stable `product.id` keys.
+- Tapping `ADD` triggers a product-specific `Alert` saying cart is coming soon (no cart state/storage).
+- Study notes: [`docs/assignment-4-notes.md`](./docs/assignment-4-notes.md)
